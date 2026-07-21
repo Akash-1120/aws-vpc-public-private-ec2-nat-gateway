@@ -1,0 +1,53 @@
+# SSH into Public EC2
+
+ssh -i keypair.pem ec2-user@<Public-IP>
+
+# Copy PEM file to Public EC2
+
+scp -i keypair.pem keypair.pem ec2-user@<Public-IP>:~
+
+# Set Permission
+
+chmod 400 keypair.pem
+
+# SSH into Private EC2
+
+ssh -i keypair.pem ec2-user@10.10.2.x
+
+# Verify Internet Access
+
+ping google.com
+
+# Update Packages
+
+sudo dnf update -y
+
+# Install Apache
+
+sudo dnf install httpd -y
+
+# Start Apache
+
+sudo systemctl enable httpd
+
+sudo systemctl start httpd
+
+# Check Service
+
+sudo systemctl status httpd
+
+# Display Private IP
+
+hostname -I
+
+# Display Routing Table
+
+ip route
+
+# Display Network Interfaces
+
+ip addr
+
+# Check Connectivity
+
+curl ifconfig.me
